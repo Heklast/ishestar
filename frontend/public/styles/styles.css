@@ -131,6 +131,26 @@ img{
     line-height: 27px;
 }
 
+.back-wrap{
+  padding:2rem 3rem 0;
+}
+
+.back-btn{
+  display:inline-block;
+  font-family:'Poppins';
+  font-size:14px;
+  background-color:#16554d;
+  color:white;
+  text-decoration:none;
+  padding:0.7rem 1.4rem;
+  border-radius:6px;
+  transition:background-color 0.2s;
+}
+
+.back-btn:hover{
+  background-color:#00312c;
+}
+
 .contact-setn{
   font-family: 'Poppins';
   color:#00312c;
@@ -368,6 +388,10 @@ padding:0;
   }
   .wrap{
     display:inline;
+  }
+  .back-wrap{
+    padding:1.5rem 2rem 0;
+    text-align:center;
   }
   .contact-setn{
     padding:2rem;
