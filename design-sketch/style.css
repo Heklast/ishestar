@@ -1,0 +1,113 @@
+@font-face{font-family:Brightwall;src:url(fonts/Brightwall-Regular-1.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
+
+/* Colours read from ishestar.is, plus your brown for excursions */
+:root{--green:#3a4c33;--brown:#7a4a26;--ink:#1a1a1a;--soft:#5b6357;--line:#d9ded6;--edge:#8b9886;--wash:#f3f5f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.65 Poppins,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #d9a066;outline-offset:2px}
+.wrap{max-width:1312px;margin:auto;padding-inline:36px}
+h1,h2,.since{font-family:Brightwall,cursive;font-weight:400;letter-spacing:2px;line-height:1.25}
+.sub{font:500 16px/1.5 Satoshi,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-block;border:0;border-radius:7px;background:var(--green);color:#fff;font-weight:600;font-size:14px;padding:11px 20px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#26341f}.btn.excursion{background:var(--brown)}.btn.excursion:hover{background:#5a3417}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--green);margin-right:8px}.dot.excursion{background:var(--brown)}
+
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:stretch;background:var(--green);color:#fff;height:88px;padding-left:max(36px,calc(50vw - 620px));font:500 14px Satoshi,sans-serif;letter-spacing:1px}
+.logo{display:flex;align-items:center;margin-right:auto}.logo img{height:80px;width:auto}
+.nav{display:flex;align-items:center;gap:26px;text-transform:uppercase;margin-right:36px}
+.nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover,.nav .here{border-color:#fff}
+.contact-link{display:flex;align-items:center;border-left:1px solid #ffffff80;padding:0 max(36px,calc(50vw - 620px)) 0 36px;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.menu{display:none}
+
+.hero{display:grid;place-items:end center;text-align:center;color:#fff;min-height:530px;padding:70px 20px 28px;background:linear-gradient(#0000 35%,#000a),url(https://www.ishestar.is/wp-content/uploads/2026/10/fjorur_1184-1-scaled-1.jpg) center 74%/cover #4d4d4d}
+h1{font-size:clamp(46px,5.6vw,74px)}
+.hero .sub{margin:14px 0 20px}
+.ghost{display:inline-block;border:1px solid #fff;border-radius:7px;background:#2a2922b3;font-size:14px;padding:9px 18px;text-decoration:none}.ghost:hover{background:#fff;color:var(--green)}
+
+.schedule{padding-block:48px 40px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-bottom:40px;font-size:15px}
+.kinds b{display:block;font-size:17px;font-weight:600;color:var(--green);margin-bottom:4px}.kinds .excursion:not(.dot){color:var(--brown)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-bottom:34px;font-size:15px}
+.seg{display:flex;border:1px solid var(--edge);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:10px 18px;color:var(--green);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button:hover{background:var(--wash)}
+.seg [aria-pressed=true]{background:var(--green)!important;color:#fff}
+.seg button:focus-visible{outline-offset:-3px}
+.view{margin-left:auto}
+
+.month{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.month h2{font-size:48px;margin-right:auto}
+.month button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--edge);border-radius:7px;background:#fff;color:var(--green)}
+.month button:hover:enabled{background:var(--green);color:#fff}.month button:disabled{opacity:.35;cursor:default}
+.month svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;border-top:1px solid var(--line);background:linear-gradient(90deg,var(--line) 1px,#0000 1px) 0 0/calc(100%/7) 100%;border-right:1px solid var(--line)}
+.week:last-child{border-bottom:1px solid var(--line)}
+.names{background:none;border:0}.names span{padding:6px 10px;font:500 14px Satoshi,sans-serif;color:var(--soft)}
+.day{grid-row:1;padding:6px 10px;font-size:14px}.day.out{color:#a3aaa0}
+.bar{border:0;background:var(--green);color:#fff;font-weight:600;font-size:13px;line-height:34px;padding:0 12px;margin:0 4px 0 5px;border-radius:7px;text-align:left;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.excursion{background:var(--brown)}
+.bar.cutl{margin-left:1px;border-top-left-radius:0;border-bottom-left-radius:0}.bar.cutr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.bar.hover{background:#26341f}.bar.excursion.hover{background:#5a3417}
+.bar.full,.bar.full.hover{background:#e7e9e5;color:#62695f;font-weight:400}
+
+.tip{position:fixed;z-index:8;width:280px;background:#fff;border:1.5px solid var(--edge);border-radius:7px;box-shadow:0 10px 28px #1a1a1a33;pointer-events:none;--c:var(--green)}
+.tip.excursion{--c:var(--brown)}
+.tip h3{background:var(--c);color:#fff;font-size:14px;line-height:1.4;font-weight:600;padding:11px 16px;border-radius:5px 5px 0 0}
+.tip dl{display:flex;gap:32px;padding:14px 16px 10px}.tip dt{font-size:13px;color:var(--soft)}.tip dd{font-weight:600;color:var(--c)}
+.tip p{margin:0 16px;padding:10px 0 13px;border-top:1px solid var(--line);font-size:14px;font-weight:600}.tip .full{color:#8c2f22}
+.tip::after{content:"";position:absolute;left:var(--arrow);bottom:-8px;width:13px;height:13px;margin-left:-7px;background:#fff;border:solid var(--edge);border-width:0 1.5px 1.5px 0;rotate:45deg}
+.tip.below::after{bottom:auto;top:-8px;background:var(--c);border-width:1.5px 0 0 1.5px}
+
+.list{display:none}
+.board[data-view=list] .cal{display:none}.board[data-view=list] .list{display:block}
+.list article{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:28px;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.list article:last-child{border-bottom:1px solid var(--line)}
+.list img{width:170px;height:112px;object-fit:cover}
+.list h3{font-size:18px;line-height:1.4;font-weight:600}.list .what p{font-size:14px;color:var(--soft)}
+.list .what .when{font:600 19px/1.4 Poppins,sans-serif;color:var(--green)}
+.go{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--soft)}
+.list .full img{filter:grayscale(1);opacity:.6}
+.none{padding:28px 0;color:var(--soft)}
+
+.ask{text-align:center;padding:48px 20px 88px}.ask h2{font-size:clamp(38px,4.6vw,58px)}.ask p{margin:20px auto 24px;max-width:560px}
+
+footer{color:#fff;background:linear-gradient(#4d4d4dd9,#4d4d4db8),url(https://www.ishestar.is/wp-content/uploads/2026/08/%C2%A9gigjaeinars-scaled-2.jpg) center/cover #4d4d4d;padding-top:64px;font-size:15px}
+.since{font-size:clamp(32px,3.6vw,46px);text-align:center;padding-bottom:48px}
+.cols{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:32px}.cols img{width:112px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #ffffff66;margin-top:48px;padding:20px 0}
+
+@media(max-width:1180px){
+  .top{padding-left:24px;height:76px}.logo img{height:70px}.contact-link{padding:0 24px}
+  .menu{display:grid;gap:6px;align-content:center;border:0;border-left:1px solid #ffffff80;background:none;width:76px;padding:0 22px}.menu i{height:2px;background:#fff}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green);border-top:1px solid #ffffff40;padding:14px 24px 20px;margin:0;flex-direction:column;align-items:start;gap:4px}.nav.open{display:flex}
+  .wrap{padding-inline:24px}
+}
+@media(max-width:700px){
+  .wrap{padding-inline:18px}.schedule{padding-block:32px 20px}.kinds{grid-template-columns:1fr;margin-bottom:28px;font-size:14px}
+  .month h2{font-size:40px}.month{gap:8px}
+  .contact-link{display:none}
+  .hero{min-height:400px;background-size:auto,auto 145%;background-position:center,38% 100%}.sub{font-size:14px;letter-spacing:1.5px}
+  .view{display:none}
+  .seg:not(.view){width:100%}.seg button{flex:1;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.3}
+  .tools{margin-bottom:22px}
+  /* phones always get the list */
+  .board .cal{display:none}.board .list{display:block}
+  .list article{grid-template-columns:96px minmax(0,1fr);gap:6px 16px;align-items:start}
+  .list img{width:96px;height:112px}.list h3{font-size:16px}.list .what .when{font-size:17px}
+  .go{grid-column:1/-1;justify-content:space-between;padding-top:6px}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

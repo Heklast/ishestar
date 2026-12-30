@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-
-<html lang='en'>
-
+<html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-533HFMLRTX"></script>
 <script>
@@ -12,67 +10,74 @@
   gtag('config', 'G-533HFMLRTX');
 </script>
 
-  <script src="https://unpkg.com/@popperjs/core@2"></script>
-  <script src="https://unpkg.com/tippy.js@6"></script>
-  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/themes/light.css">
-
-  <title>Tour Schedule</title>
-  <link rel="stylesheet" href="./styles/styles.css">
-  <meta charset='utf-8' />
-  <link rel="icon" href="ish-logo.png" type="image/png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour Schedule</title>
+<link rel="icon" href="ish-logo.png" type="image/png">
+<link rel="stylesheet" href="./styles/styles.css">
 </head>
-
 <body>
-  <header>
-    <p><a class="linkar" href="https://www.ishestar.is/contact/">Contact Us</a></p>
-    <p><a class="linkar" href="https://www.ishestar.is/faq-2/">FAQ </a></p>
-  </header>
-  <main>
-    <div class="box1">
-     <img src="./ish-logo.png">
-    </div>
-    <div class="box"><label>Tour Schedule 2027</label></div>
-    <div class="back-wrap">
-      <a class="back-btn" href="https://www.ishestar.is/en/portfolio/multi-day-tours/">&larr; Back to Multi-day tours</a>
-    </div>
-    <p class="texti">
-      <br>Following is an overview of all our tours 2027, their type and scheduled dates.
-      While some departures are already sold out, we still have a few seats available on others.
-      By ticking the ‘Tours with Available Seats’, you will find the tours that are still open for
-      booking. Please note that the number of seats is very limited, so we urge you to secure your
-      seat(s) as soon as possible.<br><br>
-      Our tours are either riding journeys or riding excursions: </p>
-    <div class="difficulties">
-      <div class="difficulty">
-        <div class="hringur2"> </div>
-        <p> <span class="intLitur">Riding Journeys:</span> Travel through Iceland on horseback, following a continuous route across changing landscapes, from one destination to the next. Experience the adventure of travelling with the horses, discovering new places and sharing the journey along the way.</p>
-      </div>
-      <div class="difficulty">
-        <div class="hringur3"> </div>
-        <p><span class="advLitur">Riding Excursions:</span> Explore a particular corner of Iceland through different rides, discovering its landscapes, trails and local attractions, returning to the comfort of a familiar base each evening.</p>
-      </div>
-    </div>
-    <div class="checkbogcal">
-      <label>
-        <input type="checkbox" class="checkb" data-filter="avail"> Tours with Available Seats
-      </label>
-      <div id='calendar'></div>
-    </div>
-    <p class="contact-setn">Please do not hesitate to contact us at <a href="mailto:multidaytours@ishestar.is">multidaytours@ishestar.is</a> should you have questions or need further information.</p>
-  </main>
-  <footer>
-    <div class="fotur">
-      <h2>Riding the Icelandic<span class="wrap"><br></span> Way since 1982!</h2>
-      <div class="nedst">
-        <p>ishestar.is</p>
-        <p>Íshestar | Allur réttur áskilinn</p>
-      </div>
-    </div>
-  </footer>
-  <script src="./scripts/calendar.js"></script>
-</body>
+<header class="top">
+  <a class="logo" href="https://www.ishestar.is/en/"><img src="./images/logo-white.png" alt="Íshestar, riding since 1982"></a>
+  <a class="contact-link" href="https://www.ishestar.is/en/contact/">Contact us</a>
+</header>
 
+<main>
+  <section class="hero">
+    <div>
+      <h1>Tour Schedule 2027</h1>
+      <p class="sub">Multi-day departures on horseback</p>
+      <a class="ghost" href="https://www.ishestar.is/en/portfolio/multi-day-tours/">← Back to Multi-day tours</a>
+    </div>
+  </section>
+
+  <section class="wrap schedule">
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Filter tours" id="filter">
+        <button data-avail="" aria-pressed="true">All tours</button>
+        <button data-avail="1" aria-pressed="false">Tours with available seats</button>
+      </div>
+      <div class="seg view" role="group" aria-label="View" id="views">
+        <button data-view="cal" aria-pressed="true">Calendar</button>
+        <button data-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <div class="month">
+        <h2 id="monthTitle" aria-live="polite"></h2>
+        <button id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div id="cal" class="cal"></div>
+      <div id="list" class="list"></div>
+    </div>
+    <div class="kinds">
+      <p><span class="dot journey"></span><b>Riding Journeys:</b> ride from place to place through Iceland’s remarkable landscapes.</p>
+      <p><span class="dot excursion"></span><b class="excursion">Riding Excursions:</b> explore a region, returning to a comfortable base each evening.</p>
+    </div>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+  </section>
+
+  <section class="ask">
+    <h2>Questions about a tour?</h2>
+    <p>Please do not hesitate to contact us should you have questions or need further information.</p>
+    <a class="btn" href="mailto:multidaytours@ishestar.is">multidaytours@ishestar.is</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="since">Riding the Icelandic Way since 1982!</p>
+    <div class="cols">
+      <img src="./images/logo-white.png" alt="Íshestar">
+      <p>Sörlaskeið 26<br>220 Hafnarfjörður<br>Iceland</p>
+      <p><a href="tel:+3545557000">+354 555 7000</a><br><a href="mailto:info@ishestar.is">info@ishestar.is</a></p>
+      <p><a href="https://www.ishestar.is/en/portfolio/multi-day-tours/">Multi-Day Tours</a><br><a href="https://www.ishestar.is/en/portfolio/day-tours/">Day Tours</a><br><a href="https://www.ishestar.is/en/contact/">Contact us</a></p>
+    </div>
+    <div class="end"><a href="https://www.ishestar.is/en/">www.ishestar.is</a><span>Íshestar | Allur réttur áskilinn</span></div>
+  </div>
+</footer>
+<script src="./scripts/calendar.js"></script>
+</body>
 </html>
