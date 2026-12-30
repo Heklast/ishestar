@@ -49,11 +49,12 @@ h1{font-size:clamp(46px,5.6vw,74px)}
 .month button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--edge);border-radius:7px;background:#fff;color:var(--green)}
 .month button:hover:enabled{background:var(--green);color:#fff}.month button:disabled{opacity:.35;cursor:default}
 .month svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cal{--row:34px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;border-top:1px solid var(--line);background:linear-gradient(90deg,var(--line) 1px,#0000 1px) 0 0/calc(100%/7) 100%;border-right:1px solid var(--line)}
 .week:last-child{border-bottom:1px solid var(--line)}
 .names{background:none;border:0}.names span{padding:6px 10px;font:500 14px Satoshi,sans-serif;color:var(--soft)}
 .day{grid-row:1;padding:6px 10px;font-size:14px}.day.out{color:#a3aaa0}
-.bar{border:0;background:var(--green);color:#fff;font-weight:600;font-size:13px;line-height:34px;padding:0 12px;margin:0 4px 0 5px;border-radius:7px;text-align:left;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{border:0;background:var(--green);color:#fff;font-weight:600;font-size:13px;line-height:var(--row);padding:0 12px;margin:0 4px 0 5px;border-radius:7px;text-align:left;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.excursion{background:var(--brown)}
 .bar.cutl{margin-left:1px;border-top-left-radius:0;border-bottom-left-radius:0}.bar.cutr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .bar.hover{background:#26341f}.bar.excursion.hover{background:#5a3417}
@@ -94,11 +95,13 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   .wrap{padding-inline:18px}.schedule{padding-block:22px 20px}
   .month h2{font-size:40px}.month{gap:8px}
   .hero{min-height:400px;background-size:auto,auto 145%;background-position:center,38% 100%}.sub{font-size:14px;letter-spacing:1.5px}
-  .view{display:none}
-  .seg:not(.view){width:100%}.seg button{flex:1;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.3}
+  .tools{gap:10px}.view{margin-left:0}
+  .seg{width:100%}.seg button{flex:1;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.3}
   .tools{margin-bottom:22px}
-  /* phones always get the list */
-  .board .cal{display:none}.board .list{display:block}
+  /* dagatal í síma: nöfnin mega fara í tvær línur */
+  .names span{padding:6px 0;text-align:center;font-size:12px}.day{padding:6px 5px;font-size:13px}
+  .bar{display:flex;align-items:center;font-size:11px;line-height:14px;padding:0 5px;margin:0 2px 0 3px;border-radius:5px;white-space:normal}
+  .bar span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
   .list article{grid-template-columns:96px minmax(0,1fr);gap:6px 16px;align-items:start}
   .list img{width:96px;height:112px}.list h3{font-size:16px}.list .what .when{font-size:17px}
   .go{grid-column:1/-1;justify-content:space-between;padding-top:6px}
@@ -107,3 +110,14 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* á breiðum skjám: passa að hausarnir á hestunum skerist ekki af */
 @media(min-width:1700px){.hero{background-position:center,center -26vw}}
+/* sími á hlið: lægri mynd og þéttari raðir svo meira af dagatalinu sjáist */
+@media(max-height:500px) and (orientation:landscape){
+  .top{position:relative}
+  .hero{min-height:230px;padding:24px 20px 16px;background-size:cover;background-position:center,center 76%}
+  .hero h1{font-size:46px}.hero .sub{margin:8px 0 12px}
+  .schedule{padding-top:16px}.tools{flex-wrap:nowrap;margin-bottom:12px}.seg{width:auto}.view{margin-left:auto}
+  .seg button{flex:none;padding:8px 14px;font-size:13px;white-space:nowrap}
+  .month{margin-bottom:6px}.month h2{font-size:36px}
+  .cal{--row:26px}.week{row-gap:3px}.day{padding-block:3px}.names span{padding-block:3px}
+  .bar{font-size:12px;padding-inline:8px}.bar span{-webkit-line-clamp:1}
+}
