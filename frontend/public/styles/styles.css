@@ -33,7 +33,7 @@ h1{font-size:clamp(46px,5.6vw,74px)}
 .ghost{display:inline-block;border:1px solid #fff;border-radius:7px;background:#2a2922b3;font-size:14px;padding:9px 18px;text-decoration:none}.ghost:hover{background:#fff;color:var(--green)}
 
 .schedule{padding-block:28px 40px}
-.kinds{display:flex;flex-wrap:wrap;gap:6px 40px;margin-bottom:20px;font-size:14px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:22px;font-size:14px}
 .kinds b{font-weight:600;color:var(--green)}.kinds b.excursion{color:var(--brown)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-bottom:24px;font-size:15px}
 .seg{display:flex;border:1px solid var(--edge);border-radius:7px;overflow:hidden}
@@ -91,7 +91,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   .wrap{padding-inline:24px}
 }
 @media(max-width:700px){
-  .wrap{padding-inline:18px}.schedule{padding-block:22px 20px}.kinds{margin-bottom:18px}
+  .wrap{padding-inline:18px}.schedule{padding-block:22px 20px}
   .month h2{font-size:40px}.month{gap:8px}
   .hero{min-height:400px;background-size:auto,auto 145%;background-position:center,38% 100%}.sub{font-size:14px;letter-spacing:1.5px}
   .view{display:none}
