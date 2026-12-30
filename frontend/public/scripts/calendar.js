@@ -78,11 +78,11 @@ function drawCal() {
   let html = `<div class="week names">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<span>${d}</span>`).join('')}</div>`;
   for (let w = a - parts(a).w; w <= end; w += 7) {
     const row = lanes(list, w, w + 6), rows = Math.max(2, ...row.map(x => x.row + 1));
-    html += `<div class="week" style="grid-template-rows:34px repeat(${rows},34px) 10px">`;
+    html += `<div class="week" style="grid-template-rows:var(--row) repeat(${rows},var(--row)) 10px">`;
     for (let i = 0; i < 7; i++) html += `<span class="day${w + i < a || w + i > end ? ' out' : ''}" style="grid-column:${i + 1}">${parts(w + i).d}</span>`;
     html += row.map(({ t, s, e, row }) =>
       `<a class="bar ${t.trip_type}${open(t) ? '' : ' full'}${t.s < s ? ' cutl' : ''}${t.e > e ? ' cutr' : ''}" data-id="${t.id}" ${t.link ? `href="${esc(t.link)}"` : ''}
-        aria-describedby="tip" aria-label="${esc(t.title)}, ${range(t)}" style="grid-column:${s - w + 1}/${e - w + 2};grid-row:${row + 2}">${esc(t.short)}</a>`).join('') + '</div>';
+        aria-describedby="tip" aria-label="${esc(t.title)}, ${range(t)}" style="grid-column:${s - w + 1}/${e - w + 2};grid-row:${row + 2}"><span>${esc(t.short)}</span></a>`).join('') + '</div>';
   }
   $('cal').innerHTML = html;
 }
@@ -100,7 +100,10 @@ function drawList() {
 
 // Tooltip: riding days, difficulty og hvort það séu laus sæti
 const tip = $('tip');
+// Ekkert hover á snertiskjám: þar opnar fyrsti smellur ferðina beint
+const canHover = matchMedia('(hover: hover)');
 function showTip(bar) {
+  if (!canHover.matches) return;
   const t = trips.find(t => t.id === +bar.dataset.id);
   document.querySelectorAll('#cal .bar').forEach(b => b.classList.toggle('hover', b.dataset.id === bar.dataset.id));
   tip.className = `tip ${t.trip_type}`;
